@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EIS Insider | Independent SEIS &amp; EIS Intelligence for UK Investors</title>
+<meta name="description" content="Independent editorial analysis of SEIS and EIS investment in the UK. Research reports, sector guides and investor intelligence for high net worth and sophisticated investors.">
+<link rel="canonical" href="https://eisinsider.co.uk/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --ink-2: #2d3561;
+    --teal: #085041;
+    --teal-lt: #0d6b55;
+    --gold: #c68d14;
+    --gold-lt: #d4a843;
+    --bg: #f8f9fc;
+    --bg-2: #f0f2f8;
+    --rule: #e2e6ed;
+    --white: #ffffff;
+    --ff-serif: 'Libre Baskerville', Georgia, serif;
+    --ff-sans: 'Instrument Sans', system-ui, sans-serif;
+    --ff-mono: 'JetBrains Mono', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--ff-sans);
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── MASTHEAD ─── */
+  .masthead {
+    background: var(--ink);
+    color: var(--white);
+    padding: 0 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid var(--gold);
+  }
+  .masthead-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+  .logo {
+    font-family: var(--ff-serif);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--white);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+  .logo span { color: var(--gold-lt); }
+  nav { display: flex; gap: 2rem; align-items: center; }
+  nav a {
+    font-family: var(--ff-sans);
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--white); }
+  .nav-cta {
+    background: var(--gold);
+    color: var(--ink) !important;
+    padding: 0.45rem 1.1rem;
+    border-radius: 3px;
+    font-weight: 600 !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--gold-lt) !important; }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: var(--ink-2);
+    color: var(--white);
+    padding: 5rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(8,80,65,0.35) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .hero-kicker {
+    font-family: var(--ff-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold-lt);
+    margin-bottom: 1.25rem;
+  }
+  .hero h1 {
+    font-family: var(--ff-serif);
+    font-size: clamp(2rem, 4.5vw, 3.2rem);
+    line-height: 1.18;
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+    letter-spacing: -0.02em;
+  }
+  .hero p {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.8);
+    max-width: 600px;
+    margin-bottom: 2rem;
+    line-height: 1.7;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--ink);
+    padding: 0.75rem 1.75rem;
+    border-radius: 3px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    font-family: var(--ff-sans);
+    letter-spacing: 0.01em;
+  }
+  .btn-primary:hover { background: var(--gold-lt); transform: translateY(-1px); }
+  .btn-secondary {
+    display: inline-block;
+    background: transparent;
+    color: var(--white);
+    padding: 0.75rem 1.75rem;
+    border-radius: 3px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.3);
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    font-family: var(--ff-sans);
+  }
+  .btn-secondary:hover { border-color: rgba(255,255,255,0.7); background: rgba(255,255,255,0.06); }
+
+  /* ─── EDITORIAL BAND ─── */
+  .editorial-band {
+    background: var(--teal);
+    color: var(--white);
+    padding: 0.85rem 2rem;
+    text-align: center;
+    font-family: var(--ff-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  /* ─── MAIN LAYOUT ─── */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  /* ─── SECTION HEADERS ─── */
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--rule);
+  }
+  .section-title {
+    font-family: var(--ff-serif);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .section-link {
+    font-size: 0.8rem;
+    color: var(--teal);
+    text-decoration: none;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  .section-link:hover { text-decoration: underline; }
+
+  /* ─── ARTICLE CARDS ─── */
+  section.articles { padding: 3.5rem 0; }
+  .art-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+  .art-card {
+    background: var(--white);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    overflow: hidden;
+    transition: box-shadow 0.2s, transform 0.2s;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+  }
+  .art-card:hover {
+    box-shadow: 0 6px 24px rgba(26,26,46,0.12);
+    transform: translateY(-2px);
+  }
+  .art-img {
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .art-img.guide { background: #1a1a2e; }
+  .art-img.analysis { background: #0d3b30; }
+  .art-img.success { background: #3d2800; }
+  .art-img svg { width: 48px; height: 48px; opacity: 0.85; }
+  .art-body { padding: 1.25rem; flex: 1; display: flex; flex-direction: column; }
+  .art-tag {
+    font-family: var(--ff-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 0.6rem;
+  }
+  .art-tag.guide { color: var(--teal); }
+  .art-tag.analysis { color: var(--teal-lt); }
+  .art-tag.success { color: var(--gold); }
+  .art-card h3 {
+    font-family: var(--ff-serif);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.35;
+    margin-bottom: 0.6rem;
+    color: var(--ink);
+  }
+  .art-card p {
+    font-size: 0.85rem;
+    color: #555;
+    line-height: 1.55;
+    flex: 1;
+  }
+  .art-card-footer {
+    padding: 0.75rem 1.25rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.75rem;
+    color: var(--teal);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  /* ─── LOCKED RESEARCH CARDS ─── */
+  .art-card.locked {
+    position: relative;
+    cursor: default;
+    pointer-events: none;
+  }
+  .art-card.locked:hover { transform: none; box-shadow: none; }
+  .lock-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(26,26,46,0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(1px);
+    z-index: 2;
+    border-radius: 6px;
+  }
+  .lock-badge {
+    background: var(--gold);
+    color: var(--ink);
+    padding: 0.5rem 1.2rem;
+    border-radius: 3px;
+    font-family: var(--ff-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  /* ─── PREMIUM BAND ─── */
+  .premium-band {
+    background: var(--ink);
+    border-top: 3px solid var(--gold);
+    border-bottom: 3px solid var(--gold);
+    padding: 3rem 2rem;
+    text-align: center;
+    color: var(--white);
+  }
+  .premium-band h2 {
+    font-family: var(--ff-serif);
+    font-size: 1.6rem;
+    margin-bottom: 0.75rem;
+  }
+  .premium-band p {
+    color: rgba(255,255,255,0.75);
+    max-width: 560px;
+    margin: 0 auto 1.75rem;
+    font-size: 0.95rem;
+    line-height: 1.65;
+  }
+
+  /* ─── DISCLAIMER ─── */
+  .disclaimer {
+    background: var(--bg-2);
+    border-top: 1px solid var(--rule);
+    padding: 2rem;
+    font-size: 0.78rem;
+    color: #666;
+    line-height: 1.6;
+    text-align: center;
+  }
+  .disclaimer a { color: var(--teal); text-decoration: none; }
+  .disclaimer a:hover { text-decoration: underline; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.65);
+    padding: 2.5rem 2rem;
+    font-size: 0.82rem;
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .footer-logo {
+    font-family: var(--ff-serif);
+    font-size: 1.1rem;
+    color: var(--white);
+    font-weight: 700;
+  }
+  .footer-logo span { color: var(--gold-lt); }
+  .footer-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  .footer-links a { color: rgba(255,255,255,0.55); text-decoration: none; }
+  .footer-links a:hover { color: var(--white); }
+
+  /* ─── MODAL OVERLAY ─── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(10,10,20,0.7);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    backdrop-filter: blur(4px);
+  }
+  .modal-overlay.active { display: flex; }
+  .modal {
+    background: var(--white);
+    border-radius: 8px;
+    width: 100%;
+    max-width: 540px;
+    max-height: 92vh;
+    overflow-y: auto;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.35);
+    position: relative;
+  }
+  .modal-header {
+    background: var(--ink);
+    color: var(--white);
+    padding: 1.75rem 2rem 1.5rem;
+    border-radius: 8px 8px 0 0;
+    position: relative;
+  }
+  .modal-header h2 {
+    font-family: var(--ff-serif);
+    font-size: 1.3rem;
+    margin-bottom: 0.35rem;
+  }
+  .modal-header p { font-size: 0.85rem; color: rgba(255,255,255,0.7); }
+  .modal-close {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.6);
+    cursor: pointer;
+    font-size: 1.4rem;
+    line-height: 1;
+    padding: 0.25rem;
+    transition: color 0.2s;
+  }
+  .modal-close:hover { color: var(--white); }
+
+  /* ─── STEP PROGRESS ─── */
+  .step-progress {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    padding: 1.25rem 2rem;
+    border-bottom: 1px solid var(--rule);
+    background: var(--bg-2);
+  }
+  .step-dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--rule);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #888;
+    flex-shrink: 0;
+    transition: background 0.3s, color 0.3s;
+  }
+  .step-dot.active { background: var(--teal); color: var(--white); }
+  .step-dot.done { background: var(--ink-2); color: var(--white); }
+  .step-line {
+    flex: 1;
+    height: 2px;
+    background: var(--rule);
+    transition: background 0.3s;
+  }
+  .step-line.done { background: var(--ink-2); }
+
+  /* ─── FORM STEPS ─── */
+  .form-body { padding: 2rem; }
+  .form-step { display: none; }
+  .form-step.active { display: block; }
+  .form-step h3 {
+    font-family: var(--ff-serif);
+    font-size: 1.05rem;
+    margin-bottom: 0.35rem;
+    color: var(--ink);
+  }
+  .form-step .step-desc {
+    font-size: 0.82rem;
+    color: #666;
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+  }
+  .field { margin-bottom: 1.1rem; }
+  .field label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.35rem;
+    letter-spacing: 0.01em;
+  }
+  .field label .req { color: var(--gold); margin-left: 2px; }
+  .field input, .field select {
+    width: 100%;
+    padding: 0.65rem 0.9rem;
+    border: 1.5px solid var(--rule);
+    border-radius: 4px;
+    font-family: var(--ff-sans);
+    font-size: 0.9rem;
+    color: var(--ink);
+    background: var(--white);
+    transition: border-color 0.2s;
+    appearance: none;
+  }
+  .field input:focus, .field select:focus {
+    outline: none;
+    border-color: var(--teal);
+  }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  /* Radio group for cert type */
+  .radio-group { display: flex; flex-direction: column; gap: 0.6rem; }
+  .radio-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
+    border: 1.5px solid var(--rule);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .radio-option:hover { border-color: var(--teal); background: #f5fbf9; }
+  .radio-option input[type="radio"] { margin-top: 3px; accent-color: var(--teal); }
+  .radio-label strong { display: block; font-size: 0.88rem; margin-bottom: 0.15rem; }
+  .radio-label span { font-size: 0.78rem; color: #666; line-height: 1.4; }
+
+  /* Checkboxes */
+  .check-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 0.85rem;
+  }
+  .check-option input[type="checkbox"] { margin-top: 3px; accent-color: var(--teal); flex-shrink: 0; }
+  .check-label { font-size: 0.82rem; color: #444; line-height: 1.5; }
+  .check-label a { color: var(--teal); }
+
+  .form-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 1.5rem; }
+  .btn-back {
+    background: none;
+    border: none;
+    color: #888;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-family: var(--ff-sans);
+    padding: 0;
+  }
+  .btn-back:hover { color: var(--ink); }
+  .btn-next {
+    background: var(--teal);
+    color: var(--white);
+    padding: 0.7rem 1.75rem;
+    border: none;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    font-family: var(--ff-sans);
+    transition: background 0.2s;
+  }
+  .btn-next:hover { background: var(--teal-lt); }
+
+  /* ─── CONFIRMATION SCREEN ─── */
+  .confirm-screen {
+    display: none;
+    padding: 2.5rem 2rem;
+    text-align: center;
+  }
+  .confirm-screen.active { display: block; }
+  .confirm-icon {
+    width: 60px; height: 60px;
+    background: var(--teal);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.25rem;
+  }
+  .confirm-icon svg { width: 30px; height: 30px; color: white; }
+  .confirm-screen h2 {
+    font-family: var(--ff-serif);
+    font-size: 1.3rem;
+    margin-bottom: 0.6rem;
+  }
+  .confirm-screen p { font-size: 0.88rem; color: #555; line-height: 1.6; }
+
+  /* ─── HAMBURGER (MOBILE) ─── */
+  .hamburger { display: none; background: none; border: none; color: white; cursor: pointer; padding: 4px; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    nav { display: none; }
+    .hamburger { display: block; }
+    nav.open {
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      inset: 64px 0 0;
+      background: var(--ink);
+      padding: 2rem;
+      gap: 1.5rem;
+      z-index: 99;
+      align-items: flex-start;
+    }
+    nav.open a { font-size: 1rem; }
+    .hero { padding: 3rem 1.5rem; }
+    .art-grid { grid-template-columns: 1fr; }
+    .field-row { grid-template-columns: 1fr; }
+    .footer-inner { flex-direction: column; text-align: center; }
+    .footer-links { justify-content: center; }
+  }
+  
+</style>
+</head>
+<body>
+
+<div id="header-placeholder"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <p class="hero-kicker">Independent · Editorial · Intelligence</p>
+    <h1>SEIS &amp; EIS Investment Analysis for Serious UK Investors</h1>
+    <p>Independent sector research, investor guides and tax analysis for UK investors considering SEIS and EIS. Register to access our free quarterly reports — AI &amp; tech, CleanTech, and HMRC statistics — plus the full library of investor guides.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="openModal()">Get Free Research Access</button>
+      <a href="what-is-eis.html" class="btn-secondary">What is EIS? →</a>
+    </div>
+  </div>
+</section>
+
+<!-- EDITORIAL BAND -->
+<div class="editorial-band">Independent editorial platform &nbsp;·&nbsp; Not FCA regulated &nbsp;·&nbsp; Not financial advice &nbsp;·&nbsp; eisinsider.co.uk</div>
+
+<!-- ARTICLES -->
+<section class="articles">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Investor Guides &amp; Analysis</h2>
+    </div>
+    <div class="art-grid" id="news-feed">
+
+      <!-- P01 -->
+      <a href="what-is-seis.html" class="art-card">
+        <div class="art-img guide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#c68d14" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </div>
+        <div class="art-body">
+          <span class="art-tag guide">Guide</span>
+          <h3>What is SEIS? The complete guide for investors (2026)</h3>
+          <p>Everything you need to know about the Seed Enterprise Investment Scheme — tax reliefs, eligibility, limits, and how to invest.</p>
+        </div>
+        <div class="art-card-footer">Read guide →</div>
+      </a>
+
+      <!-- P02 -->
+      <a href="what-is-eis.html" class="art-card">
+        <div class="art-img guide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#c68d14" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <div class="art-body">
+          <span class="art-tag guide">Guide</span>
+          <h3>What is EIS? Everything investors need to know (2026)</h3>
+          <p>The definitive guide to the Enterprise Investment Scheme — 30% income tax relief, CGT deferral, loss relief, and inheritance tax benefits.</p>
+        </div>
+        <div class="art-card-footer">Read guide →</div>
+      </a>
+
+      <!-- P03 -->
+      <a href="seis-vs-eis.html" class="art-card">
+        <div class="art-img guide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#c68d14" stroke-width="1.5"><path d="M16 3h5v5M4 20L21 3M8 21H3v-5"/></svg>
+        </div>
+        <div class="art-body">
+          <span class="art-tag guide">Guide</span>
+          <h3>SEIS vs EIS: which is right for your investment?</h3>
+          <p>A clear, practical comparison of the two schemes — reliefs, investment limits, risk profiles, and which suits your circumstances.</p>
+        </div>
+        <div class="art-card-footer">Read guide →</div>
+      </a>
+
+      <!-- F09 -->
+      <a href="true-cost-investment-platforms.html" class="art-card">
+        <div class="art-img analysis">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#4db89a" stroke-width="1.5"><path d="M3 3v18h18"/><path d="M18 9l-5 5-2-2-4 4"/></svg>
+        </div>
+        <div class="art-body">
+          <span class="art-tag analysis">Analysis</span>
+          <h3>The true cost of your investment platform ISA</h3>
+          <p>Platform fees, fund charges, and opportunity costs — an honest accounting of what you are actually paying and what alternatives exist.</p>
+        </div>
+        <div class="art-card-footer">Read analysis →</div>
+      </a>
+
+      <!-- Success Stories -->
+      <a href="revolut-eis-success-story.html" class="art-card">
+        <div class="art-img success">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#d4a843" stroke-width="1.5"><path d="M12 2a10 10 0 110 20A10 10 0 0112 2z"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <div class="art-body">
+          <span class="art-tag success">Success Story</span>
+          <h3>Revolut: what early EIS investors made</h3>
+          <p>How EIS investors who backed Revolut in its early funding rounds benefited from one of the UK's most remarkable fintech growth stories.</p>
+        </div>
+        <div class="art-card-footer">Read story →</div>
+      </a>
+
+      <a href="zoopla-eis-success-story.html" class="art-card">
+        <div class="art-img success">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#d4a843" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <div class="art-body">
+          <span class="art-tag success">Success Story</span>
+          <h3>Zoopla: the EIS property platform that delivered</h3>
+          <p>From EIS-backed startup to FTSE-listed business — the Zoopla story and what it meant for early investors who used the scheme.</p>
+        </div>
+        <div class="art-card-footer">Read story →</div>
+      </a>
+
+      <a href="deliveroo-eis-success-story.html" class="art-card">
+        <div class="art-img success">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#d4a843" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+        </div>
+        <div class="art-body">
+          <span class="art-tag success">Success Story</span>
+          <h3>Deliveroo: EIS investment and the IPO reality</h3>
+          <p>A balanced look at what EIS investors in Deliveroo experienced — the extraordinary growth and the lessons from a complicated exit.</p>
+        </div>
+        <div class="art-card-footer">Read story →</div>
+      </a>
+
+      <a href="monzo-eis-success-story.html" class="art-card">
+        <div class="art-img success">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#d4a843" stroke-width="1.5"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        </div>
+        <div class="art-body">
+          <span class="art-tag success">Success Story</span>
+          <h3>Monzo: how EIS investors backed the challenger bank</h3>
+          <p>The story of Monzo's EIS fundraising rounds and how early investors participated in the growth of one of the UK's most valuable fintechs.</p>
+        </div>
+        <div class="art-card-footer">Read story →</div>
+      </a>
+
+      <a href="gousto-eis-success-story.html" class="art-card">
+        <div class="art-img success">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#d4a843" stroke-width="1.5"><path d="M12 2a10 10 0 110 20A10 10 0 0112 2z"/><path d="M8 12h8M12 8v8"/></svg>
+        </div>
+        <div class="art-body">
+          <span class="art-tag success">Success Story</span>
+          <h3>Gousto: EIS and the food tech opportunity</h3>
+          <p>How SEIS and EIS investment helped Gousto scale and what investors in the early rounds experienced as the company grew to unicorn status.</p>
+        </div>
+        <div class="art-card-footer">Read story →</div>
+      </a>
+
+      <a href="bloom-and-wild-eis-success-story.html" class="art-card">
+        <div class="art-img success">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#d4a843" stroke-width="1.5"><path d="M12 22V12m0 0C12 7 7 4 2 6c0 5 4 8 10 6zm0 0c0-5 5-8 10-6-0 5-4 8-10 6z"/></svg>
+        </div>
+        <div class="art-body">
+          <span class="art-tag success">Success Story</span>
+          <h3>Bloom &amp; Wild: from SEIS to Series D</h3>
+          <p>The Bloom &amp; Wild journey — SEIS and EIS investment rounds, the D2C flower delivery model, and the outcome for early-stage investors.</p>
+        </div>
+        <div class="art-card-footer">Read story →</div>
+      </a>
+
+      <a href="eis-success-stories.html" class="art-card">
+        <div class="art-img guide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#c68d14" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <div class="art-body">
+          <span class="art-tag guide">Guide</span>
+          <h3>EIS success stories: the complete collection</h3>
+          <p>An index of notable EIS and SEIS-backed companies and how early investors have fared — the full picture, including the failures.</p>
+        </div>
+        <div class="art-card-footer">Browse stories →</div>
+      </a>
+
+      <a href="sophisticated-investor.html" class="art-card">
+        <div class="art-img guide">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="16" r="8" stroke="currentColor" stroke-width="2.5"/><path d="M8 40c0-8.837 7.163-16 16-16s16 7.163 16 16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M30 28l3 3 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="art-body">
+          <p class="art-tag">Guide</p>
+          <h3>What is a Sophisticated Investor? The Self-Certification Explained</h3>
+          <p>Who qualifies as a sophisticated investor under FCA rules, how to self-certify, and why it matters for accessing SEIS and EIS investment opportunities.</p>
+        </div>
+        <div class="art-card-footer">Read guide →</div>
+      </a>
+      <a href="sixty-percent-tax-trap.html" class="art-card">
+        <div class="art-img analysis">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><text x="4" y="34" font-size="20" font-weight="bold" fill="currentColor">60%</text></svg>
+        </div>
+        <div class="art-body">
+          <p class="art-tag">Analysis</p>
+          <h3>The 60% Tax Trap: What It Is and How High Earners Escape It</h3>
+          <p>Earning between £100,000 and £125,140? You're in the 60% marginal tax trap. Here's how it works and how to escape it — including EIS.</p>
+        </div>
+        <div class="art-card-footer">Read analysis →</div>
+      </a>
+      <a href="vct-vs-eis-2026.html" class="art-card">
+        <div class="art-img analysis">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="28" width="12" height="14" rx="2" stroke="currentColor" stroke-width="2.5"/><rect x="28" y="16" width="12" height="26" rx="2" stroke="currentColor" stroke-width="2.5"/><path d="M14 24l8-10 8 6 8-14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="art-body">
+          <p class="art-tag">Analysis</p>
+          <h3>VCT vs EIS in 2026: Which is Better After the Relief Cut?</h3>
+          <p>VCT income tax relief dropped from 30% to 20% in April 2026. EIS stays at 30%. An honest comparison of both schemes for UK investors.</p>
+        </div>
+        <div class="art-card-footer">Read analysis →</div>
+      </a>
+      <a href="what-to-do-after-selling-a-business.html" class="art-card">
+        <div class="art-img analysis">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M24 8l14 8v16L24 40 10 32V16L24 8z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 8v32M10 16l14 8 14-8" stroke="currentColor" stroke-width="2.5"/></svg>
+        </div>
+        <div class="art-body">
+          <p class="art-tag">Analysis</p>
+          <h3>What to Do After Selling Your Business: Tax, Investment and Next Steps</h3>
+          <p>Sold your business? A practical guide to managing the CGT, EIS deferral, reinvestment options and how experienced business owners structure their next chapter.</p>
+        </div>
+        <div class="art-card-footer">Read analysis →</div>
+      </a>
+      <a href="how-to-reduce-inheritance-tax.html" class="art-card">
+        <div class="art-img analysis">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M24 6C14 6 8 14 8 22c0 10 16 22 16 22s16-12 16-22c0-8-6-16-16-16z" stroke="currentColor" stroke-width="2.5"/><path d="M24 18v8M20 22h8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+        </div>
+        <div class="art-body">
+          <p class="art-tag">Analysis</p>
+          <h3>How to Reduce Inheritance Tax in 2026: A Practical Guide</h3>
+          <p>IHT planning options including gifts, trusts, EIS Business Relief and what changed after the 2025 Budget. An honest guide to the tools available.</p>
+        </div>
+        <div class="art-card-footer">Read analysis →</div>
+      </a>
+    </div><!-- /art-grid -->
+  </div>
+</section>
+
+<!-- PREMIUM BAND -->
+<div class="premium-band">
+  <h2>Gated Research Reports — Available from July 2026</h2>
+  <p>Quarterly sector research for registered investors. SEIS AI &amp; Tech, CleanTech, and HMRC statistics reports. Self-certification required. Free to access.</p>
+  <button class="btn-primary" onclick="openModal()">Get Free Research Access</button>
+</div>
+
+<!-- DISCLAIMER -->
+<div class="disclaimer">
+  <div class="container">
+    <p>EIS Insider is an independent editorial platform. Content on this site is for information purposes only and does not constitute financial advice or an investment promotion. SEIS and EIS investments carry significant risk including the risk of total loss. Tax treatment depends on individual circumstances and may change. Always seek independent financial advice before investing. EIS Insider is not regulated by the Financial Conduct Authority. &nbsp;|&nbsp; <a href="privacy-policy.html">Privacy Policy</a> &nbsp;|&nbsp; <a href="terms.html">Terms of Use</a></p>
+  </div>
+</div>
+<div id="footer-placeholder"></div>
+
+
+<!-- ─── REGISTRATION MODAL ─── -->
+<div class="modal-overlay" id="modal-overlay" onclick="handleOverlayClick(event)">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+
+    <div class="modal-header">
+      <h2 id="modal-title">Register for EIS Insider</h2>
+      <p>Investor intelligence, research reports and sector analysis</p>
+      <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+    </div>
+
+    <!-- STEP PROGRESS -->
+    <div class="step-progress" id="step-progress">
+      <div class="step-dot active" id="dot-1">1</div>
+      <div class="step-line" id="line-1"></div>
+      <div class="step-dot" id="dot-2">2</div>
+      <div class="step-line" id="line-2"></div>
+      <div class="step-dot" id="dot-3">3</div>
+    </div>
+
+    <!-- FORM -->
+    <form id="reg-form" novalidate>
+      <div class="form-body">
+
+        <!-- STEP 1: Contact details -->
+        <div class="form-step active" id="step-1">
+          <h3>Your details</h3>
+          <p class="step-desc">We need your name and contact information so we can send you research reports and reach you to discuss opportunities.</p>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-first">First name <span class="req">*</span></label>
+              <input type="text" id="f-first" name="first_name" autocomplete="given-name" required>
+            </div>
+            <div class="field">
+              <label for="f-last">Last name <span class="req">*</span></label>
+              <input type="text" id="f-last" name="last_name" autocomplete="family-name" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-email">Email address <span class="req">*</span></label>
+            <input type="email" id="f-email" name="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="f-phone">Phone number <span class="req">*</span></label>
+            <input type="tel" id="f-phone" name="phone" autocomplete="tel" required>
+          </div>
+          <div class="field">
+            <label for="f-size">Investment size you are considering <span class="req">*</span></label>
+            <select id="f-size" name="investment_size" required>
+              <option value="">Please select…</option>
+              <option value="Under £25,000">Under £25,000</option>
+              <option value="£25,000–£100,000">£25,000 – £100,000</option>
+              <option value="£100,000–£500,000">£100,000 – £500,000</option>
+              <option value="Over £500,000">Over £500,000</option>
+            </select>
+          </div>
+          <div class="form-actions">
+            <span></span>
+            <button type="button" class="btn-next" onclick="goToStep(2)">Next: Self-certification →</button>
+          </div>
+        </div>
+
+        <!-- STEP 2: Self-certification -->
+        <div class="form-step" id="step-2">
+          <h3>Investor self-certification</h3>
+          <p class="step-desc">Access to research reports on this site is restricted to High Net Worth Individuals and Self-Certified Sophisticated Investors under the Financial Services and Markets Act 2000 (Financial Promotion) Order 2005. Please select the statement that applies to you and confirm you meet the relevant criteria.</p>
+
+          <div class="cert-notice" style="background:#fff3cd;border:1px solid #ffc107;border-radius:4px;padding:1rem 1.25rem;margin-bottom:1.25rem;font-size:0.82rem;line-height:1.55;color:#333;">
+            <strong>Important:</strong> The content of this promotion has not been approved by an authorised person within the meaning of the Financial Services and Markets Act 2000. Reliance on this promotion for the purpose of engaging in any investment activity may expose an individual to a significant risk of losing all of the property or other assets invested.
+          </div>
+
+          <div class="field">
+            <div class="radio-group">
+
+              <label class="radio-option" style="flex-direction:column;align-items:flex-start;">
+                <div style="display:flex;align-items:flex-start;gap:0.75rem;width:100%;">
+                  <input type="radio" name="cert_type" value="hnw" required style="margin-top:3px;flex-shrink:0;">
+                  <div class="radio-label">
+                    <strong>High Net Worth Individual</strong>
+                    <span style="display:block;margin-top:0.35rem;">I confirm that in the last financial year I had annual income of <strong>£100,000 or more</strong> (not including one-off pension withdrawals), or I held net assets of <strong>£250,000 or more</strong> (not including: my primary residence or any loan secured on it; my pension or pension withdrawals; or any rights under qualifying insurance contracts).</span>
+                  </div>
+                </div>
+                <div id="hnw-detail" style="display:none;margin-top:0.85rem;padding-top:0.85rem;border-top:1px solid #e2e6ed;width:100%;">
+                  <p style="font-size:0.8rem;color:#555;margin-bottom:0.6rem;">Please select which applies:</p>
+                  <label style="display:flex;gap:0.5rem;align-items:center;font-size:0.82rem;margin-bottom:0.5rem;"><input type="radio" name="hnw_basis" value="income"> Annual income of £100,000 or more</label>
+                  <label style="display:flex;gap:0.5rem;align-items:center;font-size:0.82rem;margin-bottom:0.5rem;"><input type="radio" name="hnw_basis" value="assets"> Net assets of £250,000 or more</label>
+                  <label style="display:flex;gap:0.5rem;align-items:center;font-size:0.82rem;"><input type="radio" name="hnw_basis" value="both"> Both apply</label>
+                </div>
+              </label>
+
+              <label class="radio-option" style="flex-direction:column;align-items:flex-start;">
+                <div style="display:flex;align-items:flex-start;gap:0.75rem;width:100%;">
+                  <input type="radio" name="cert_type" value="sophisticated" style="margin-top:3px;flex-shrink:0;">
+                  <div class="radio-label">
+                    <strong>Self-Certified Sophisticated Investor</strong>
+                    <span style="display:block;margin-top:0.35rem;">I confirm that at least one of the following applies to me:</span>
+                  </div>
+                </div>
+                <div style="margin-top:0.85rem;padding-top:0.85rem;border-top:1px solid #e2e6ed;width:100%;padding-left:1.75rem;">
+                  <label style="display:flex;gap:0.5rem;align-items:flex-start;font-size:0.82rem;margin-bottom:0.6rem;"><input type="checkbox" name="soph_basis" value="angels" style="margin-top:2px;flex-shrink:0;"> I am a member of a network or syndicate of business angels and have been so for at least the last six months.</label>
+                  <label style="display:flex;gap:0.5rem;align-items:flex-start;font-size:0.82rem;margin-bottom:0.6rem;"><input type="checkbox" name="soph_basis" value="investments" style="margin-top:2px;flex-shrink:0;"> I have made two or more investments in an unlisted company in the last two years.</label>
+                  <label style="display:flex;gap:0.5rem;align-items:flex-start;font-size:0.82rem;margin-bottom:0.6rem;"><input type="checkbox" name="soph_basis" value="private_equity" style="margin-top:2px;flex-shrink:0;"> I am working, or have worked in the last two years, in a professional capacity in the private equity sector or in the provision of finance for small and medium enterprises.</label>
+                  <label style="display:flex;gap:0.5rem;align-items:flex-start;font-size:0.82rem;"><input type="checkbox" name="soph_basis" value="director" style="margin-top:2px;flex-shrink:0;"> I am currently, or have been in the last two years, a director of a company with an annual turnover of at least £1 million.</label>
+                </div>
+              </label>
+
+            </div>
+          </div>
+
+          <div style="background:var(--bg-2);border:1px solid var(--rule);border-radius:4px;padding:1rem 1.25rem;margin-top:1rem;font-size:0.78rem;color:#555;line-height:1.55;">
+            By selecting a category and proceeding, I confirm that I meet the criteria stated, I understand that by doing so I may receive financial promotions that have not been approved by an FCA-authorised person, and I accept that I may have no recourse to the Financial Ombudsman Service or the Financial Services Compensation Scheme in relation to such promotions. I am aware that I can seek independent financial advice before making any investment.
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn-back" onclick="goToStep(1)">← Back</button>
+            <button type="button" class="btn-next" onclick="goToStep(3)">Next: Consent →</button>
+          </div>
+        </div>
+
+        <!-- STEP 3: Consent -->
+        <div class="form-step" id="step-3">
+          <h3>Consent &amp; preferences</h3>
+          <p class="step-desc">Please confirm your preferences below. Your data will be used to send you research reports and to contact you about EIS and SEIS opportunities.</p>
+          <div class="check-option">
+            <input type="checkbox" id="f-consent-contact" name="consent_contact" required>
+            <label class="check-label" for="f-consent-contact">
+              <strong>I consent to be contacted</strong> about EIS and SEIS investment opportunities by EIS Insider and associated parties. <span class="req">*</span>
+            </label>
+          </div>
+          <div class="check-option">
+            <input type="checkbox" id="f-consent-declaration" name="consent_declaration" required>
+            <label class="check-label" for="f-consent-declaration">
+              <strong>I declare</strong> that my self-certification above is accurate. I understand that I am accessing information intended for experienced investors and that this content is not financial advice. <span class="req">*</span>
+            </label>
+          </div>
+          <div class="check-option">
+            <input type="checkbox" id="f-newsletter" name="newsletter">
+            <label class="check-label" for="f-newsletter">
+              I would like to receive the EIS Insider newsletter with market commentary and new research reports. (Optional)
+            </label>
+          </div>
+          <p style="font-size:0.75rem; color:#888; margin-top:0.5rem;">By registering you agree to our <a href="privacy-policy.html" target="_blank">Privacy Policy</a> and <a href="terms.html" target="_blank">Terms of Use</a>.</p>
+          <div class="form-actions">
+            <button type="button" class="btn-back" onclick="goToStep(2)">← Back</button>
+            <button type="button" class="btn-next" id="submit-btn" onclick="submitForm()">Get My Free Access</button>
+          </div>
+        </div>
+
+      </div><!-- /form-body -->
+    </form>
+
+    <!-- CONFIRMATION -->
+    <div class="confirm-screen" id="confirm-screen">
+      <div class="confirm-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <h2>Thank you — you're registered</h2>
+      <p style="margin-bottom:1rem;">Check your email for confirmation. Research reports will be sent to you directly when they are published.</p>
+      <p style="font-size:0.8rem; color:#888;">If you don't see the email within a few minutes, check your spam folder. If you have any questions, <a href="contact.html" style="color:var(--teal);">contact us here</a>.</p>
+      <button class="btn-next" style="margin-top:1.5rem;" onclick="closeModal()">Close</button>
+    </div>
+
+  </div><!-- /modal -->
+</div><!-- /modal-overlay -->
+
+<script>
+  // ─── NAV TOGGLE ───
+  function toggleNav() {
+    document.getElementById('main-nav').classList.toggle('open');
+  }
+
+  // ─── MODAL ───
+  function openModal() {
+    document.getElementById('modal-overlay').classList.add('active');
+    document.body.style.overflow = 'hidden';
+    goToStep(1);
+  }
+  function closeModal() {
+    document.getElementById('modal-overlay').classList.remove('active');
+    document.body.style.overflow = '';
+    // Reset form
+    document.getElementById('reg-form').reset();
+    document.getElementById('confirm-screen').classList.remove('active');
+    document.getElementById('reg-form').style.display = '';
+    document.getElementById('step-progress').style.display = '';
+    goToStep(1, true);
+  }
+  function handleOverlayClick(e) {
+    if (e.target === document.getElementById('modal-overlay')) closeModal();
+  }
+
+  // ─── STEP NAVIGATION ───
+  let currentStep = 1;
+  function goToStep(n, silent) {
+    if (!silent && !validateStep(currentStep)) return;
+
+    // Hide all steps
+    document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
+    document.getElementById('step-' + n).classList.add('active');
+
+    // Update dots
+    for (let i = 1; i <= 3; i++) {
+      const dot = document.getElementById('dot-' + i);
+      dot.classList.remove('active', 'done');
+      if (i < n) dot.classList.add('done');
+      else if (i === n) dot.classList.add('active');
+    }
+    // Update lines
+    for (let i = 1; i <= 2; i++) {
+      const line = document.getElementById('line-' + i);
+      line.classList.toggle('done', i < n);
+    }
+    currentStep = n;
+  }
+
+  function validateStep(n) {
+    if (n === 1) {
+      const first = document.getElementById('f-first').value.trim();
+      const last = document.getElementById('f-last').value.trim();
+      const email = document.getElementById('f-email').value.trim();
+      const phone = document.getElementById('f-phone').value.trim();
+      const size = document.getElementById('f-size').value;
+      if (!first || !last || !email || !phone || !size) {
+        alert('Please complete all required fields.');
+        return false;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        alert('Please enter a valid email address.');
+        return false;
+      }
+    }
+    if (n === 2) {
+      const cert = document.querySelector('input[name="cert_type"]:checked');
+      if (!cert) {
+        alert('Please select your investor certification type.');
+        return false;
+      }
+    }
+    return true;
+  }
+
+  function submitForm() {
+    if (!validateStep(3)) return;
+
+    const consentContact = document.getElementById('f-consent-contact').checked;
+    const consentDeclaration = document.getElementById('f-consent-declaration').checked;
+    if (!consentContact || !consentDeclaration) {
+      alert('Please tick the required consent boxes to complete registration.');
+      return;
+    }
+
+    // Build payload
+    const payload = {
+      first_name: document.getElementById('f-first').value.trim(),
+      last_name: document.getElementById('f-last').value.trim(),
+      email: document.getElementById('f-email').value.trim(),
+      phone: document.getElementById('f-phone').value.trim(),
+      investment_size: document.getElementById('f-size').value,
+      cert_type: document.querySelector('input[name="cert_type"]:checked')?.value || '',
+      consent_contact: consentContact,
+      consent_declaration: consentDeclaration,
+      newsletter: document.getElementById('f-newsletter').checked,
+      source: 'homepage',
+      timestamp: new Date().toISOString()
+    };
+
+    const btn = document.getElementById('submit-btn');
+    btn.disabled = true;
+    btn.textContent = 'Submitting…';
+
+    fetch('REPLACE_WITH_YOUR_GHL_WEBHOOK_URL', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    })
+    .then(() => showConfirmation())
+    .catch(() => showConfirmation()); // Show confirmation even on network error — GHL may still receive
+
+    function showConfirmation() {
+      document.getElementById('reg-form').style.display = 'none';
+      document.getElementById('step-progress').style.display = 'none';
+      document.getElementById('confirm-screen').classList.add('active');
+    }
+  }
+
+  // Close modal on Escape
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+<script>
+  fetch('header-component.html')
+    .then(response => response.text())
+    .then(data => {
+      document.getElementById('header-placeholder').innerHTML = data;
+    });
+
+  fetch('footer-component.html')
+    .then(response => response.text())
+    .then(data => {
+      document.getElementById('footer-placeholder').innerHTML = data;
+    });
+</script>
+</body>
+</html>
